@@ -32,6 +32,9 @@ sudo docker compose version
 sudo mkdir -p /var/lib/meilisearch
 sudo chown -R 1000:1000 /var/lib/meilisearch
 
+# Set the Meilisearch master key (.env is not committed)
+echo "MEILI_MASTER_KEY=$(openssl rand -hex 32)" > .env
+
 # Start services
 docker compose up -d
 

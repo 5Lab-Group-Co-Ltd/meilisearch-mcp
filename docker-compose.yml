@@ -7,7 +7,7 @@ services:
     ports:
       - "7700:7700"
     environment:
-      - MEILI_MASTER_KEY=masterKey5LabX
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY:?set MEILI_MASTER_KEY in .env}
       - MEILI_ENV=development
     volumes:
       - /var/lib/meilisearch:/meili_data
@@ -28,7 +28,7 @@ services:
       - "8000:8000"
     environment:
       - MEILI_HTTP_ADDR=http://meilisearch:7700
-      - MEILI_MASTER_KEY=masterKey5LabX
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY:?set MEILI_MASTER_KEY in .env}
       - MCP_HOST=0.0.0.0
       - MCP_PORT=8000
     depends_on:
